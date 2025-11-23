@@ -26,6 +26,22 @@ async def read_user_me(
     return current_user
 
 
+@router.get("/me", response_model=UserResponse)
+async def read_user_me(
+    current_user: User = Depends(auth_service.get_current_active_user),
+):
+    """Get current user information."""
+    return current_user
+
+
+@router.get("/me", response_model=UserResponse)
+async def read_user_me(
+    current_user: User = Depends(auth_service.get_current_active_user),
+):
+    """Get current user information."""
+    return current_user
+
+
 @router.put("/me", response_model=UserResponse)
 async def update_user_me(
     user_in: UserUpdate,
